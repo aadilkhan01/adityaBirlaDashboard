@@ -145,11 +145,14 @@ function Kpis({ C, pipe, sel }: { C: Cycle[]; pipe: Pipe; sel: number }) {
     return it ? { s: `Plan → ${fmt(it.tgt, d)} ${u}`, st: st(["p-good", "In plan"]) } : { s: delta(k, d), st: st(["p-neutral", "No change"]) };
   };
   const calcSt: [string, string] = advHas(c, "calciner") ? ["p-warn", "Calciner alert"] : breach(c, "calciner_temp") ? ["p-crit", "Outside band"] : ["p-good", "No alert"];
+  // a move the pipeline found but held back (client limits, small gain, …): say why instead of "no saving"
+  const held: string | null = (c.withheld ?? [])[0]?.cat ?? null;
+  const phRec = (c.recs ?? []).find((x: any) => x.p === "ph_fan_rpm");
   const cards = pipe === "power" ? [
     { t: "PH Fan Motor Drive", ic: "fan", c: blue, v: fmt(c.kw, 1), u: "kW", s: `Model ${fmt(c.kw_pred, 1)} kW`,
-      st: st(r0 ? ["p-good", `Save ${fmt(r0.kw, 1)} kW`] : ["p-neutral", "No saving found"]), k: "kw" },
-    { t: "PH Fan Speed", ic: "fan", c: blue, v: fmt(c.rpm, 1), u: "RPM", s: r0 ? `Target ${fmt(r0.tgt, 1)} RPM` : delta("rpm", 1),
-      st: st(r0 ? ["p-good", "Suggestion"] : ["p-neutral", "Hold"]), k: "rpm" },
+      st: st(r0 ? ["p-good", `Save ${fmt(r0.kw, 1)} kW`] : held ? ["p-warn", `Held: ${held}`] : ["p-neutral", "No move"]), k: "kw" },
+    { t: "PH Fan Speed", ic: "fan", c: blue, v: fmt(c.rpm, 1), u: "RPM", s: phRec ? `Target ${fmt(phRec.tgt, 1)} RPM` : delta("rpm", 1),
+      st: st(phRec ? ["p-good", "Suggestion"] : r0 ? ["p-neutral", `Move on ${r0.label ?? r0.p}`] : ["p-neutral", "No change"]), k: "rpm" },
     { t: "Kiln Feed", ic: "feed", c: green, tint: "tint-green", v: fmt(c.feed, 1), u: "t/h", s: delta("feed", 2),
       st: st(c.steady === false ? ["p-warn", "Kiln moving"] : ["p-good", "Steady"]), k: "feed" },
     { t: "Calciner Temp", ic: "temp", c: orange, tint: "tint-orange", v: fmt(c.calc, 1), u: "°C", s: delta("calc", 1, " °C"), st: st(calcSt), k: "calc" },
