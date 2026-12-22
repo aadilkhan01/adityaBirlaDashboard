@@ -1,0 +1,226 @@
+{
+ "kiln_air_flow": {
+  "lo": 300.0,
+  "hi": 500.0,
+  "unit": "Nm3/min",
+  "status": "ok",
+  "enforce": "both"
+ },
+ "rsp_air_flow": {
+  "lo": 300.0,
+  "hi": 500.0,
+  "unit": "Nm3/min",
+  "status": "unit_unresolved",
+  "enforce": "both"
+ },
+ "ah_gas_flow_kiln": {
+  "lo": 370.2,
+  "hi": 500.0,
+  "unit": "Nm3/min",
+  "status": "ok",
+  "enforce": "both"
+ },
+ "ah_gas_flow_ddf": {
+  "lo": 385.25,
+  "hi": 527.38,
+  "unit": "Nm3/min",
+  "status": "ok",
+  "enforce": "both"
+ },
+ "quencher_main_water": {
+  "lo": 9000.0,
+  "hi": 15000.0,
+  "unit": "L/hr",
+  "status": "unit_unresolved",
+  "enforce": "both"
+ },
+ "quencher_main_water_2": {
+  "lo": 9000.0,
+  "hi": 15000.0,
+  "unit": "L/hr",
+  "status": "unit_unresolved",
+  "enforce": "both"
+ },
+ "quencher_temp": {
+  "lo": 80.0,
+  "hi": 200.0,
+  "unit": "degC",
+  "status": "ok",
+  "enforce": "both"
+ },
+ "k1_co_inlet": {
+  "lo": 0.001,
+  "hi": 0.5,
+  "unit": "%",
+  "status": "converted",
+  "enforce": "high"
+ },
+ "kiln_inlet_co": {
+  "lo": 0.001,
+  "hi": 0.5,
+  "unit": "%",
+  "status": "ok",
+  "enforce": "high"
+ },
+ "kiln_inlet_o2": {
+  "lo": 0.7,
+  "hi": 8.0,
+  "unit": "%",
+  "status": "ok",
+  "enforce": "both"
+ },
+ "ph_outlet_o2": {
+  "lo": 2.5,
+  "hi": 7.0,
+  "unit": "%",
+  "status": "ok",
+  "enforce": "both"
+ },
+ "kf_main_feed": {
+  "lo": 45.0,
+  "hi": 60.0,
+  "unit": "t/h",
+  "status": "ok",
+  "enforce": "nonzero"
+ },
+ "feed_rate_standby": {
+  "lo": 40.0,
+  "hi": 65.0,
+  "unit": "t/h",
+  "status": "ok",
+  "enforce": "both"
+ },
+ "primary_air_fan_amps": {
+  "lo": 35.0,
+  "hi": 90.0,
+  "unit": "A",
+  "status": "ok",
+  "enforce": "both"
+ },
+ "primary_air_fan_rpm": {
+  "lo": 1000.0,
+  "hi": 2400.0,
+  "unit": "RPM",
+  "status": "ok",
+  "enforce": "both"
+ },
+ "ph1b_gas_temp": {
+  "lo": 415.0,
+  "hi": 490.0,
+  "unit": "degC",
+  "status": "ok",
+  "enforce": "both"
+ },
+ "ph3_material_temp": {
+  "lo": 635.0,
+  "hi": 690.0,
+  "unit": "degC",
+  "status": "ok",
+  "enforce": "both"
+ },
+ "ph4_gas_pr": {
+  "lo": -376.0,
+  "hi": -200.0,
+  "unit": "MMWG",
+  "status": "ok",
+  "enforce": "both"
+ },
+ "ph3_gas_pr": {
+  "lo": -528.24,
+  "hi": -414.89,
+  "unit": "MMWG",
+  "status": "ok",
+  "enforce": "both"
+ },
+ "ph5_gas_pr": {
+  "lo": -194.99,
+  "hi": -100.0,
+  "unit": "MMWG",
+  "status": "ok",
+  "enforce": "both"
+ },
+ "ph2_inner_pr": {
+  "lo": -596.16,
+  "hi": -440.57,
+  "unit": "MMWG",
+  "status": "ok",
+  "enforce": "both"
+ },
+ "kiln_inlet_pressure": {
+  "lo": -41.23,
+  "hi": -3.42,
+  "unit": "MMWG",
+  "status": "ok",
+  "enforce": "both"
+ },
+ "ph_fan_outlet_pr": {
+  "lo": -25.88,
+  "hi": -10.08,
+  "unit": "MMWG",
+  "status": "ok",
+  "enforce": "both"
+ },
+ "loop_duct_outlet_pr": {
+  "lo": -146.42,
+  "hi": -55.0,
+  "unit": "MMWG",
+  "status": "ok",
+  "enforce": "both"
+ },
+ "kiln_ah_dp": {
+  "lo": -182.0,
+  "hi": -60.0,
+  "unit": "MMWG",
+  "status": "ok",
+  "enforce": "both"
+ },
+ "rsp_ah_dp": {
+  "lo": -68.0,
+  "hi": -40.0,
+  "unit": "MMWG",
+  "status": "ok",
+  "enforce": "both"
+ },
+ "raw_mix_al2o3": {
+  "lo": 2.0,
+  "hi": 4.3,
+  "unit": "%",
+  "status": "ok",
+  "enforce": "both"
+ },
+ "raw_mix_so3": {
+  "lo": 1.8,
+  "hi": 2.4,
+  "unit": "%",
+  "status": "ok",
+  "enforce": "both"
+ },
+ "free_lime": {
+  "lo": 1.5,
+  "hi": 5.0,
+  "unit": "%",
+  "status": "ok",
+  "enforce": "both"
+ },
+ "clinker_c3s": {
+  "lo": 29.0,
+  "hi": 50.0,
+  "unit": "%",
+  "status": "ok",
+  "enforce": "both"
+ },
+ "quencher_total_water": {
+  "lo": 9000.0,
+  "hi": 15000.0,
+  "unit": "L/hr",
+  "status": "derived",
+  "enforce": "both"
+ },
+ "rsp_air_flow_nm3min": {
+  "lo": 300.0,
+  "hi": 500.0,
+  "unit": "Nm3/min",
+  "status": "watch_only",
+  "enforce": "both"
+ }
+}
