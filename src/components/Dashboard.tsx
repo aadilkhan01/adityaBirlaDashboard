@@ -508,7 +508,7 @@ export default function Dashboard({ pipe }: { pipe: Pipe }) {
     <div id="stage" ref={stageRef}>
       <main className="v2">
         <div className="top">
-          <Brand /><div><h1>Kiln Intelligence</h1>
+          <Brand /><div><h1>Birla White <small className="kisub">Kiln Intelligence</small></h1>
             <div className="sub">{pipe === "power" ? "Power optimisation • PH fan energy saving within client limits" : "Productivity • Higher kiln feed from plant-proven operating points"}</div></div>
           <span className="grow" />
           <PipeSwitch pipe={pipe} />

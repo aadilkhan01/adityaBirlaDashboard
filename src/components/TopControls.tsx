@@ -41,12 +41,10 @@ export function PipeSwitch({ pipe, rec = false }: { pipe: Pipe; rec?: boolean })
   );
 }
 
-export function Brand() {
-  return (
-    <span className="tbrand">
-      <svg width="26" height="22" viewBox="0 0 36 30" fill="none" stroke="currentColor" strokeWidth={2.2} aria-hidden="true"><path d="M2 28h32M4 28V14l7 4v-4l7 4v-4l7 4V4h5v24" /><path d="M27 4V1M30 4V2" /></svg>
-    </span>
-  );
+/** Birla White logo (public/birla-white.webp). */
+export function Brand({ size = 40 }: { size?: number }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img className="tbrand" src="/birla-white.webp" alt="Birla White" width={size} height={size} />;
 }
 
 /** Ends the session and returns to the sign-in page. */

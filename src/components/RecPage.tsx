@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import Link from "next/link";
-import { PipeSwitch, ThemeToggle } from "./TopControls";
+import { Brand, PipeSwitch, ThemeToggle } from "./TopControls";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 type Pipe = "power" | "prod";
@@ -374,12 +374,12 @@ export default function RecPage({ pipe }: { pipe: Pipe }) {
     <div id="stage" ref={stageRef}>
       <main className="recp">
         <div className="top">
-          <Link href={`/${slug}`} className="back">← {isP ? "Power" : "Productivity"} dashboard</Link>
-          <div><h1>{isP ? "Power" : "Productivity"} recommendations</h1>
-            <div className="sub">{nMoves} suggestion{nMoves === 1 ? "" : "s"} in the last {C?.length ?? 0} cycles</div></div>
+          <Brand /><div><h1>Birla White <small className="kisub">Kiln Intelligence</small></h1>
+            <div className="sub">{isP ? "Power" : "Productivity"} recommendations • {nMoves} suggestion{nMoves === 1 ? "" : "s"} in the last {C?.length ?? 0} cycles</div></div>
           <span className="grow" />
           <PipeSwitch pipe={pipe} rec />
           <span className="grow" />
+          <Link href={`/${slug}`} className="back">← {isP ? "Power" : "Productivity"} dashboard</Link>
           <ThemeToggle />
         </div>
         {!C ? <div className="loading" style={{ gridColumn: "1/3", gridRow: 2, position: "relative" }}>{err ? `Could not load: ${err}` : "Loading…"}</div> : (<>
